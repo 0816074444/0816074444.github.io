@@ -7,24 +7,34 @@
 <meta name="description" content="Đất nền, thổ cư và nhà phố ở Việt Trì, Phú Thọ — giá thật, thông số rõ. Gọi hoặc nhắn Zalo 0816 074 444 để xem nhà đất và sổ đỏ trực tiếp.">
 <style>
   * { box-sizing: border-box; }
+  html { scroll-padding-top: 172px; }
+  @media (max-width: 640px) { html { scroll-padding-top: 208px; } }
   body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f4f6f4; color: #1c2420; line-height: 1.5; }
-  header { background: #14532d; color: #fff; }
   .wrap { max-width: 1024px; margin: 0 auto; padding: 0 16px; }
-  header .wrap { padding-top: 28px; padding-bottom: 24px; }
-  .eyebrow { margin: 0; font-size: 14px; font-weight: 600; opacity: .85; }
-  h1 { margin: 6px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; }
-  .intro { margin: 10px 0 0; max-width: 640px; font-size: 16px; opacity: .95; }
+  /* Thanh ghim đầu trang: tên + Gọi/Zalo + bộ lọc — chỉ 1 bản duy nhất,
+     dính trên cùng khi cuộn, giữ gọn để không chiếm màn hình. */
+  .top-sticky { position: sticky; top: 0; z-index: 60; box-shadow: 0 2px 12px rgba(15,35,20,.22); }
+  .top-bar { background: #14532d; color: #fff; }
+  .top-bar .wrap { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  .brand { flex: 1 1 170px; min-width: 0; }
+  .eyebrow { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
+  .brand-name { margin: 1px 0 0; font-size: 18px; line-height: 1.2; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-bar .cta { margin-top: 0; gap: 6px; }
+  .top-bar .btn { padding: 7px 12px; font-size: 14px; border-radius: 8px; }
+  .top-bar .btn-ghost { border-color: rgba(255,255,255,.6); color: #fff; }
+  .filter-bar { background: #eef2ee; border-bottom: 1px solid #dde3dd; }
+  .filter-bar .wrap { padding-top: 8px; padding-bottom: 8px; }
+  .intro { margin: 14px 0 0; max-width: 640px; font-size: 15px; color: #43504a; }
   .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; }
   .btn-main { background: #f59e0b; color: #1c2420; }
   .btn-zalo { background: #fff; color: #14532d; }
   .btn-ghost { border: 1px solid #b9c4bb; color: inherit; background: transparent; }
-  header .btn-ghost { border-color: rgba(255,255,255,.6); color: #fff; }
-  .stats { margin: 0; padding: 14px 0 0; font-size: 15px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
-  .filters input, .filters select { padding: 9px 12px; font-size: 16px; border: 1px solid #c9d2ca; border-radius: 10px; background: #fff; color: inherit; }
-  .filters input { flex: 1 1 200px; }
-  .count { font-size: 14px; color: #5b6660; margin: 8px 0 0; }
+  .stats { margin: 6px 0 0; font-size: 15px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+  .filters input, .filters select { padding: 7px 10px; font-size: 15px; border: 1px solid #c9d2ca; border-radius: 8px; background: #fff; color: inherit; }
+  .filters input { flex: 1 1 180px; }
+  .count { font-size: 13px; color: #5b6660; margin: 6px 0 0; }
   .grid { display: grid; gap: 16px; grid-template-columns: 1fr; padding: 12px 0 8px; }
   @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
@@ -66,7 +76,6 @@
   .detail-cta-label { margin: 18px 0 0; font-weight: 600; }
   .back-link { color: #14532d; font-weight: 600; text-decoration: none; }
   .lead-form { background: #fff; border: 1px solid #dde3dd; border-radius: 14px; padding: 18px 16px; margin: 18px 0; }
-  .detail .lead-form { background: #f6f8f6; margin: 16px 0 4px; }
   .lead-form-title { margin: 0; font-size: 20px; line-height: 1.3; }
   .lead-form-intro { margin: 6px 0 0; font-size: 14px; color: #5b6660; }
   .lead-grid { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 12px; }
@@ -88,40 +97,48 @@
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow">Bất động sản Việt Trì · Phú Thọ</p>
-    <h1>Chuyên BĐS Việt Trì - E Đức Anh</h1>
-    <p class="intro">Đất nền, thổ cư và nhà phố ở Việt Trì. Gọi hoặc nhắn Zalo để xem nhà đất và sổ đỏ trực tiếp.</p>
-    
+<div class="top-sticky">
+  <header class="top-bar">
+    <div class="wrap">
+      <div class="brand">
+        <p class="eyebrow">Bất động sản Việt Trì · Phú Thọ</p>
+        <h1 class="brand-name">Chuyên BĐS Việt Trì - E Đức Anh</h1>
+      </div>
+      
       <div class="cta">
         <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
         
       </div>
-    <p class="stats"><strong>7</strong> căn đang bán · diện tích 68–130 m² · tầm giá 2,4 tỷ – 15,8 tỷ</p>
+    </div>
+  </header>
+  <div class="filter-bar">
+    <div class="wrap">
+      <div class="filters">
+        <input id="f-search" type="search" placeholder="Tìm theo phường, đường…" aria-label="Tìm theo phường, đường">
+        <select id="f-ward" aria-label="Lọc theo phường">
+          <option value="">Mọi phường</option>
+          <option value="Nông Trang">Nông Trang</option><option value="Thanh Miếu">Thanh Miếu</option><option value="Việt Trì">Việt Trì</option>
+        </select>
+        <select id="f-type" aria-label="Lọc theo loại">
+          <option value="">Tất cả</option>
+          <option value="dat">Đất thổ cư</option>
+          <option value="nha">Nhà phố</option>
+        </select>
+        <select id="f-tier" aria-label="Lọc theo tầm giá">
+          <option value="">Mọi tầm giá</option>
+          <option value="t1">1–3 tỷ</option>
+          <option value="t2">3–7 tỷ</option>
+          <option value="t3">7–20 tỷ</option>
+        </select>
+      </div>
+      <p class="count" id="f-count">7 căn đang bán</p>
+    </div>
   </div>
-</header>
+</div>
 <main class="wrap" id="danh-sach">
-  <div class="filters">
-    <input id="f-search" type="search" placeholder="Tìm theo phường, đường…" aria-label="Tìm theo phường, đường">
-    <select id="f-ward" aria-label="Lọc theo phường">
-      <option value="">Mọi phường</option>
-      <option value="Nông Trang">Nông Trang</option><option value="Thanh Miếu">Thanh Miếu</option><option value="Việt Trì">Việt Trì</option>
-    </select>
-    <select id="f-type" aria-label="Lọc theo loại">
-      <option value="">Tất cả</option>
-      <option value="dat">Đất thổ cư</option>
-      <option value="nha">Nhà phố</option>
-    </select>
-    <select id="f-tier" aria-label="Lọc theo tầm giá">
-      <option value="">Mọi tầm giá</option>
-      <option value="t1">1–3 tỷ</option>
-      <option value="t2">3–7 tỷ</option>
-      <option value="t3">7–20 tỷ</option>
-    </select>
-  </div>
-  <p class="count" id="f-count">7 căn đang bán</p>
+  <p class="intro">Đất nền, thổ cư và nhà phố ở Việt Trì. Gọi hoặc nhắn Zalo để xem nhà đất và sổ đỏ trực tiếp.</p>
+  <p class="stats"><strong>7</strong> căn đang bán · diện tích 68–130 m² · tầm giá 2,4 tỷ – 15,8 tỷ</p>
   <div class="grid">
     
     <article class="card" data-ward="Việt Trì" data-type="dat" data-tier="t2" data-search="việt trì băng 2 quang trung đất thổ cư">
@@ -202,6 +219,7 @@
       <a class="detail-link" href="#can-1">Xem chi tiết căn này →</a>
     </article>
   </div>
+  <div id="de-lai-thong-tin">
   
   <form class="lead-form" data-zalo="0816074444" novalidate>
     <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
@@ -245,6 +263,7 @@
       <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
     </div>
   </form>
+  </div>
   
   <section class="detail" id="can-10">
     <p class="detail-kicker">Đất thổ cư · Việt Trì, TP. Việt Trì, Phú Thọ · Đang bán</p>
@@ -262,57 +281,8 @@
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=B%C4%83ng%202%20Quang%20Trung%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=B%C4%83ng%202%20Quang%20Trung%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
     </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    
-  <form class="lead-form" data-zalo="0816074444" data-property="Đất thổ cư Việt Trì — Băng 2 Quang Trung (3,15 tỷ)" novalidate>
-    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
-    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
-    <div class="lead-grid">
-      <label class="lead-field">Số điện thoại *
-        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
-      </label>
-      <label class="lead-field">Khu vực muốn tìm
-        <select class="lf-ward">
-          <option value="">Chưa rõ</option>
-          <option value="Việt Trì" selected>Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
-        </select>
-      </label>
-      <label class="lead-field">Tầm giá
-        <input class="lf-tier" type="text" maxlength="100" placeholder="VD: khoảng 3 tỷ, dưới 5 tỷ, 2–4 tỷ…" value="3,15 tỷ">
-      </label>
-      <label class="lead-field">Loại
-        <select class="lf-type">
-          <option value="ca_hai">Cả hai (đất và nhà)</option>
-          <option value="dat" selected>Đất thổ cư</option>
-          <option value="nha">Nhà phố</option>
-        </select>
-      </label>
-    </div>
-    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
-      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
-    </label>
-    <p class="lf-error" role="alert" hidden></p>
-    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
-    <div class="lf-result" hidden>
-      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
-        <textarea class="lf-message" rows="7" readonly></textarea>
-      </label>
-      <div class="cta">
-        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
-        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
-        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
-      </div>
-      <p class="lf-status" role="status"></p>
-      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
-    </div>
-  </form>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
+    <p class="detail-cta-label">Quan tâm căn này? Bấm nút Gọi / Nhắn Zalo ở thanh ghim trên cùng — thanh đó luôn hiện khi cuộn — hoặc để lại thông tin ở form cuối danh sách.</p>
+    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a> · <a class="back-link" href="#de-lai-thong-tin">Để lại thông tin để được gọi lại</a></p>
   </section>
   <section class="detail" id="can-9">
     <p class="detail-kicker">Đất thổ cư · Việt Trì, TP. Việt Trì, Phú Thọ · Đang bán</p>
@@ -330,57 +300,8 @@
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=B%C4%83ng%202%20Nguy%E1%BB%85n%20Du%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=B%C4%83ng%202%20Nguy%E1%BB%85n%20Du%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
     </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    
-  <form class="lead-form" data-zalo="0816074444" data-property="Đất thổ cư Việt Trì — Băng 2 Nguyễn Du (2,75 tỷ)" novalidate>
-    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
-    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
-    <div class="lead-grid">
-      <label class="lead-field">Số điện thoại *
-        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
-      </label>
-      <label class="lead-field">Khu vực muốn tìm
-        <select class="lf-ward">
-          <option value="">Chưa rõ</option>
-          <option value="Việt Trì" selected>Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
-        </select>
-      </label>
-      <label class="lead-field">Tầm giá
-        <input class="lf-tier" type="text" maxlength="100" placeholder="VD: khoảng 3 tỷ, dưới 5 tỷ, 2–4 tỷ…" value="2,75 tỷ">
-      </label>
-      <label class="lead-field">Loại
-        <select class="lf-type">
-          <option value="ca_hai">Cả hai (đất và nhà)</option>
-          <option value="dat" selected>Đất thổ cư</option>
-          <option value="nha">Nhà phố</option>
-        </select>
-      </label>
-    </div>
-    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
-      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
-    </label>
-    <p class="lf-error" role="alert" hidden></p>
-    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
-    <div class="lf-result" hidden>
-      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
-        <textarea class="lf-message" rows="7" readonly></textarea>
-      </label>
-      <div class="cta">
-        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
-        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
-        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
-      </div>
-      <p class="lf-status" role="status"></p>
-      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
-    </div>
-  </form>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
+    <p class="detail-cta-label">Quan tâm căn này? Bấm nút Gọi / Nhắn Zalo ở thanh ghim trên cùng — thanh đó luôn hiện khi cuộn — hoặc để lại thông tin ở form cuối danh sách.</p>
+    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a> · <a class="back-link" href="#de-lai-thong-tin">Để lại thông tin để được gọi lại</a></p>
   </section>
   <section class="detail" id="can-5">
     <p class="detail-kicker">Nhà phố · Nông Trang, TP. Việt Trì, Phú Thọ · Đang bán</p>
@@ -395,57 +316,8 @@
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20N%C3%B4ng%20Trang%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20N%C3%B4ng%20Trang%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
     </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    
-  <form class="lead-form" data-zalo="0816074444" data-property="Nhà phố Nông Trang — Đường Nguyễn Tất Thành (mô phỏng) (15,8 tỷ)" novalidate>
-    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
-    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
-    <div class="lead-grid">
-      <label class="lead-field">Số điện thoại *
-        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
-      </label>
-      <label class="lead-field">Khu vực muốn tìm
-        <select class="lf-ward">
-          <option value="">Chưa rõ</option>
-          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang" selected>Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
-        </select>
-      </label>
-      <label class="lead-field">Tầm giá
-        <input class="lf-tier" type="text" maxlength="100" placeholder="VD: khoảng 3 tỷ, dưới 5 tỷ, 2–4 tỷ…" value="15,8 tỷ">
-      </label>
-      <label class="lead-field">Loại
-        <select class="lf-type">
-          <option value="ca_hai">Cả hai (đất và nhà)</option>
-          <option value="dat">Đất thổ cư</option>
-          <option value="nha" selected>Nhà phố</option>
-        </select>
-      </label>
-    </div>
-    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
-      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
-    </label>
-    <p class="lf-error" role="alert" hidden></p>
-    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
-    <div class="lf-result" hidden>
-      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
-        <textarea class="lf-message" rows="7" readonly></textarea>
-      </label>
-      <div class="cta">
-        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
-        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
-        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
-      </div>
-      <p class="lf-status" role="status"></p>
-      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
-    </div>
-  </form>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
+    <p class="detail-cta-label">Quan tâm căn này? Bấm nút Gọi / Nhắn Zalo ở thanh ghim trên cùng — thanh đó luôn hiện khi cuộn — hoặc để lại thông tin ở form cuối danh sách.</p>
+    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a> · <a class="back-link" href="#de-lai-thong-tin">Để lại thông tin để được gọi lại</a></p>
   </section>
   <section class="detail" id="can-4">
     <p class="detail-kicker">Nhà phố · Thanh Miếu, TP. Việt Trì, Phú Thọ · Đang bán</p>
@@ -460,57 +332,8 @@
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Thanh%20Mi%E1%BA%BFu%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20Thanh%20Mi%E1%BA%BFu%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
     </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    
-  <form class="lead-form" data-zalo="0816074444" data-property="Nhà phố Thanh Miếu — Đường Thanh Miếu (mô phỏng) (9,5 tỷ)" novalidate>
-    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
-    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
-    <div class="lead-grid">
-      <label class="lead-field">Số điện thoại *
-        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
-      </label>
-      <label class="lead-field">Khu vực muốn tìm
-        <select class="lf-ward">
-          <option value="">Chưa rõ</option>
-          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu" selected>Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
-        </select>
-      </label>
-      <label class="lead-field">Tầm giá
-        <input class="lf-tier" type="text" maxlength="100" placeholder="VD: khoảng 3 tỷ, dưới 5 tỷ, 2–4 tỷ…" value="9,5 tỷ">
-      </label>
-      <label class="lead-field">Loại
-        <select class="lf-type">
-          <option value="ca_hai">Cả hai (đất và nhà)</option>
-          <option value="dat">Đất thổ cư</option>
-          <option value="nha" selected>Nhà phố</option>
-        </select>
-      </label>
-    </div>
-    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
-      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
-    </label>
-    <p class="lf-error" role="alert" hidden></p>
-    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
-    <div class="lf-result" hidden>
-      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
-        <textarea class="lf-message" rows="7" readonly></textarea>
-      </label>
-      <div class="cta">
-        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
-        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
-        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
-      </div>
-      <p class="lf-status" role="status"></p>
-      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
-    </div>
-  </form>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
+    <p class="detail-cta-label">Quan tâm căn này? Bấm nút Gọi / Nhắn Zalo ở thanh ghim trên cùng — thanh đó luôn hiện khi cuộn — hoặc để lại thông tin ở form cuối danh sách.</p>
+    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a> · <a class="back-link" href="#de-lai-thong-tin">Để lại thông tin để được gọi lại</a></p>
   </section>
   <section class="detail" id="can-3">
     <p class="detail-kicker">Đất thổ cư · Việt Trì, TP. Việt Trì, Phú Thọ · Đang bán</p>
@@ -525,57 +348,8 @@
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Ng%C3%B5%2012%20%C4%91%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ng%C3%B5%2012%20%C4%91%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
     </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    
-  <form class="lead-form" data-zalo="0816074444" data-property="Đất thổ cư Việt Trì — Ngõ 12 đường Nguyễn Tất Thành (mô phỏng) (2,4 tỷ)" novalidate>
-    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
-    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
-    <div class="lead-grid">
-      <label class="lead-field">Số điện thoại *
-        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
-      </label>
-      <label class="lead-field">Khu vực muốn tìm
-        <select class="lf-ward">
-          <option value="">Chưa rõ</option>
-          <option value="Việt Trì" selected>Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
-        </select>
-      </label>
-      <label class="lead-field">Tầm giá
-        <input class="lf-tier" type="text" maxlength="100" placeholder="VD: khoảng 3 tỷ, dưới 5 tỷ, 2–4 tỷ…" value="2,4 tỷ">
-      </label>
-      <label class="lead-field">Loại
-        <select class="lf-type">
-          <option value="ca_hai">Cả hai (đất và nhà)</option>
-          <option value="dat" selected>Đất thổ cư</option>
-          <option value="nha">Nhà phố</option>
-        </select>
-      </label>
-    </div>
-    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
-      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
-    </label>
-    <p class="lf-error" role="alert" hidden></p>
-    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
-    <div class="lf-result" hidden>
-      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
-        <textarea class="lf-message" rows="7" readonly></textarea>
-      </label>
-      <div class="cta">
-        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
-        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
-        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
-      </div>
-      <p class="lf-status" role="status"></p>
-      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
-    </div>
-  </form>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
+    <p class="detail-cta-label">Quan tâm căn này? Bấm nút Gọi / Nhắn Zalo ở thanh ghim trên cùng — thanh đó luôn hiện khi cuộn — hoặc để lại thông tin ở form cuối danh sách.</p>
+    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a> · <a class="back-link" href="#de-lai-thong-tin">Để lại thông tin để được gọi lại</a></p>
   </section>
   <section class="detail" id="can-2">
     <p class="detail-kicker">Đất thổ cư · Thanh Miếu, TP. Việt Trì, Phú Thọ · Đang bán</p>
@@ -590,57 +364,8 @@
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20V%C3%A2n%20C%C6%A1%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20V%C3%A2n%20C%C6%A1%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
     </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    
-  <form class="lead-form" data-zalo="0816074444" data-property="Đất thổ cư Thanh Miếu — Đường Vân Cơ (mô phỏng) (6,5 tỷ)" novalidate>
-    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
-    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
-    <div class="lead-grid">
-      <label class="lead-field">Số điện thoại *
-        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
-      </label>
-      <label class="lead-field">Khu vực muốn tìm
-        <select class="lf-ward">
-          <option value="">Chưa rõ</option>
-          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu" selected>Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
-        </select>
-      </label>
-      <label class="lead-field">Tầm giá
-        <input class="lf-tier" type="text" maxlength="100" placeholder="VD: khoảng 3 tỷ, dưới 5 tỷ, 2–4 tỷ…" value="6,5 tỷ">
-      </label>
-      <label class="lead-field">Loại
-        <select class="lf-type">
-          <option value="ca_hai">Cả hai (đất và nhà)</option>
-          <option value="dat" selected>Đất thổ cư</option>
-          <option value="nha">Nhà phố</option>
-        </select>
-      </label>
-    </div>
-    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
-      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
-    </label>
-    <p class="lf-error" role="alert" hidden></p>
-    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
-    <div class="lf-result" hidden>
-      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
-        <textarea class="lf-message" rows="7" readonly></textarea>
-      </label>
-      <div class="cta">
-        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
-        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
-        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
-      </div>
-      <p class="lf-status" role="status"></p>
-      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
-    </div>
-  </form>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
+    <p class="detail-cta-label">Quan tâm căn này? Bấm nút Gọi / Nhắn Zalo ở thanh ghim trên cùng — thanh đó luôn hiện khi cuộn — hoặc để lại thông tin ở form cuối danh sách.</p>
+    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a> · <a class="back-link" href="#de-lai-thong-tin">Để lại thông tin để được gọi lại</a></p>
   </section>
   <section class="detail" id="can-1">
     <p class="detail-kicker">Nhà phố · Thanh Miếu, TP. Việt Trì, Phú Thọ · Đang bán</p>
@@ -655,69 +380,14 @@
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Ti%C3%AAn%20C%C3%A1t%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20Ti%C3%AAn%20C%C3%A1t%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
     </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    
-  <form class="lead-form" data-zalo="0816074444" data-property="Nhà phố Thanh Miếu — Đường Tiên Cát (mô phỏng) (4,8 tỷ)" novalidate>
-    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
-    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
-    <div class="lead-grid">
-      <label class="lead-field">Số điện thoại *
-        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
-      </label>
-      <label class="lead-field">Khu vực muốn tìm
-        <select class="lf-ward">
-          <option value="">Chưa rõ</option>
-          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu" selected>Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
-        </select>
-      </label>
-      <label class="lead-field">Tầm giá
-        <input class="lf-tier" type="text" maxlength="100" placeholder="VD: khoảng 3 tỷ, dưới 5 tỷ, 2–4 tỷ…" value="4,8 tỷ">
-      </label>
-      <label class="lead-field">Loại
-        <select class="lf-type">
-          <option value="ca_hai">Cả hai (đất và nhà)</option>
-          <option value="dat">Đất thổ cư</option>
-          <option value="nha" selected>Nhà phố</option>
-        </select>
-      </label>
-    </div>
-    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
-      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
-    </label>
-    <p class="lf-error" role="alert" hidden></p>
-    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
-    <div class="lf-result" hidden>
-      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
-        <textarea class="lf-message" rows="7" readonly></textarea>
-      </label>
-      <div class="cta">
-        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
-        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
-        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
-      </div>
-      <p class="lf-status" role="status"></p>
-      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
-    </div>
-  </form>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
+    <p class="detail-cta-label">Quan tâm căn này? Bấm nút Gọi / Nhắn Zalo ở thanh ghim trên cùng — thanh đó luôn hiện khi cuộn — hoặc để lại thông tin ở form cuối danh sách.</p>
+    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a> · <a class="back-link" href="#de-lai-thong-tin">Để lại thông tin để được gọi lại</a></p>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <p style="margin:0;font-weight:700;">Chuyên BĐS Việt Trì - E Đức Anh</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
-        
-      </div>
-    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 10:27 01/12/2026.</p>
+    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 13:26 01/12/2026.</p>
   </div>
 </footer>
 <script>
@@ -743,6 +413,17 @@
   [q, w, t, g].forEach(function (el) {
     el.addEventListener('input', apply);
     el.addEventListener('change', apply);
+  });
+  // Đổi phường / loại / tầm giá ngay trên thanh ghim khi đang ở cuối
+  // trang hoặc trong chi tiết căn: tự cuộn về đầu danh sách để khách
+  // thấy ngay kết quả lọc (scroll-padding-top ở <html> chừa đúng chiều
+  // cao thanh ghim nên danh sách không bị thanh che).
+  function backToList() {
+    var anchor = document.getElementById('danh-sach');
+    if (anchor) anchor.scrollIntoView();
+  }
+  [w, t, g].forEach(function (el) {
+    el.addEventListener('change', backToList);
   });
   // Video: chỉ gắn khung nhúng khi khách bấm phát — khung nhúng nạp sẵn
   // dễ bị YouTube/trình duyệt chặn và để lại khung đen; nút mở video
