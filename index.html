@@ -65,6 +65,23 @@
   .spec dd { margin: 0; font-size: 16px; }
   .detail-cta-label { margin: 18px 0 0; font-weight: 600; }
   .back-link { color: #14532d; font-weight: 600; text-decoration: none; }
+  .lead-form { background: #fff; border: 1px solid #dde3dd; border-radius: 14px; padding: 18px 16px; margin: 18px 0; }
+  .detail .lead-form { background: #f6f8f6; margin: 16px 0 4px; }
+  .lead-form-title { margin: 0; font-size: 20px; line-height: 1.3; }
+  .lead-form-intro { margin: 6px 0 0; font-size: 14px; color: #5b6660; }
+  .lead-grid { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 12px; }
+  @media (min-width: 640px) { .lead-grid { grid-template-columns: 1fr 1fr; } }
+  .lead-field { display: block; font-size: 14px; font-weight: 600; margin-top: 10px; }
+  .lead-grid .lead-field { margin-top: 0; }
+  .lead-field input, .lead-field select, .lead-field textarea { display: block; width: 100%; margin-top: 4px; padding: 9px 12px; font-size: 16px; font-weight: 400; border: 1px solid #c9d2ca; border-radius: 10px; background: #fff; color: inherit; font-family: inherit; }
+  .lf-error { color: #b91c1c; font-weight: 600; font-size: 14px; margin: 10px 0 0; }
+  .lf-submit { margin-top: 14px; border: 0; cursor: pointer; font-family: inherit; }
+  .lf-submit[disabled] { opacity: .65; cursor: default; }
+  .lf-result { margin-top: 14px; border-top: 1px solid #e3e8e3; padding-top: 4px; }
+  .lf-status { font-size: 14px; font-weight: 600; margin: 10px 0 0; }
+  .lf-hint { font-size: 13px; color: #5b6660; margin: 6px 0 0; }
+  .lead-form .btn-zalo { border: 1px solid #14532d; }
+  button.btn { cursor: pointer; font-family: inherit; }
   footer { border-top: 1px solid #dde3dd; margin-top: 8px; }
   footer .wrap { padding-top: 20px; padding-bottom: 32px; }
   .updated { font-size: 13px; color: #5b6660; margin-top: 14px; }
@@ -186,6 +203,54 @@
     </article>
   </div>
   
+  <form class="lead-form" data-zalo="0816074444" novalidate>
+    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
+    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
+    <div class="lead-grid">
+      <label class="lead-field">Số điện thoại *
+        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
+      </label>
+      <label class="lead-field">Khu vực muốn tìm
+        <select class="lf-ward">
+          <option value="" selected>Chưa rõ</option>
+          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
+        </select>
+      </label>
+      <label class="lead-field">Tầm giá
+        <select class="lf-tier">
+          <option value="" selected>Chưa rõ</option>
+          <option value="t1">1–3 tỷ</option>
+          <option value="t2">3–7 tỷ</option>
+          <option value="t3">7–20 tỷ</option>
+        </select>
+      </label>
+      <label class="lead-field">Loại
+        <select class="lf-type">
+          <option value="ca_hai" selected>Cả hai (đất và nhà)</option>
+          <option value="dat">Đất thổ cư</option>
+          <option value="nha">Nhà phố</option>
+        </select>
+      </label>
+    </div>
+    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
+      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
+    </label>
+    <p class="lf-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
+    <div class="lf-result" hidden>
+      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
+        <textarea class="lf-message" rows="7" readonly></textarea>
+      </label>
+      <div class="cta">
+        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
+        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
+        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
+      </div>
+      <p class="lf-status" role="status"></p>
+      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
+    </div>
+  </form>
+  
   <section class="detail" id="can-10">
     <p class="detail-kicker">Đất thổ cư · Việt Trì, TP. Việt Trì, Phú Thọ · Đang bán</p>
     <h2>Băng 2 Quang Trung, Việt Trì — mặt tiền 5 m</h2>
@@ -209,6 +274,54 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
         
       </div>
+    
+  <form class="lead-form" data-zalo="0816074444" data-property="Đất thổ cư Việt Trì — Băng 2 Quang Trung (3,15 tỷ)" novalidate>
+    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
+    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
+    <div class="lead-grid">
+      <label class="lead-field">Số điện thoại *
+        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
+      </label>
+      <label class="lead-field">Khu vực muốn tìm
+        <select class="lf-ward">
+          <option value="">Chưa rõ</option>
+          <option value="Việt Trì" selected>Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
+        </select>
+      </label>
+      <label class="lead-field">Tầm giá
+        <select class="lf-tier">
+          <option value="">Chưa rõ</option>
+          <option value="t1">1–3 tỷ</option>
+          <option value="t2" selected>3–7 tỷ</option>
+          <option value="t3">7–20 tỷ</option>
+        </select>
+      </label>
+      <label class="lead-field">Loại
+        <select class="lf-type">
+          <option value="ca_hai">Cả hai (đất và nhà)</option>
+          <option value="dat" selected>Đất thổ cư</option>
+          <option value="nha">Nhà phố</option>
+        </select>
+      </label>
+    </div>
+    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
+      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
+    </label>
+    <p class="lf-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
+    <div class="lf-result" hidden>
+      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
+        <textarea class="lf-message" rows="7" readonly></textarea>
+      </label>
+      <div class="cta">
+        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
+        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
+        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
+      </div>
+      <p class="lf-status" role="status"></p>
+      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
+    </div>
+  </form>
     <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
   </section>
   <section class="detail" id="can-9">
@@ -234,6 +347,54 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
         
       </div>
+    
+  <form class="lead-form" data-zalo="0816074444" data-property="Đất thổ cư Việt Trì — Băng 2 Nguyễn Du (2,75 tỷ)" novalidate>
+    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
+    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
+    <div class="lead-grid">
+      <label class="lead-field">Số điện thoại *
+        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
+      </label>
+      <label class="lead-field">Khu vực muốn tìm
+        <select class="lf-ward">
+          <option value="">Chưa rõ</option>
+          <option value="Việt Trì" selected>Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
+        </select>
+      </label>
+      <label class="lead-field">Tầm giá
+        <select class="lf-tier">
+          <option value="">Chưa rõ</option>
+          <option value="t1" selected>1–3 tỷ</option>
+          <option value="t2">3–7 tỷ</option>
+          <option value="t3">7–20 tỷ</option>
+        </select>
+      </label>
+      <label class="lead-field">Loại
+        <select class="lf-type">
+          <option value="ca_hai">Cả hai (đất và nhà)</option>
+          <option value="dat" selected>Đất thổ cư</option>
+          <option value="nha">Nhà phố</option>
+        </select>
+      </label>
+    </div>
+    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
+      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
+    </label>
+    <p class="lf-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
+    <div class="lf-result" hidden>
+      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
+        <textarea class="lf-message" rows="7" readonly></textarea>
+      </label>
+      <div class="cta">
+        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
+        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
+        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
+      </div>
+      <p class="lf-status" role="status"></p>
+      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
+    </div>
+  </form>
     <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
   </section>
   <section class="detail" id="can-5">
@@ -256,6 +417,54 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
         
       </div>
+    
+  <form class="lead-form" data-zalo="0816074444" data-property="Nhà phố Nông Trang — Đường Nguyễn Tất Thành (mô phỏng) (15,8 tỷ)" novalidate>
+    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
+    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
+    <div class="lead-grid">
+      <label class="lead-field">Số điện thoại *
+        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
+      </label>
+      <label class="lead-field">Khu vực muốn tìm
+        <select class="lf-ward">
+          <option value="">Chưa rõ</option>
+          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang" selected>Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
+        </select>
+      </label>
+      <label class="lead-field">Tầm giá
+        <select class="lf-tier">
+          <option value="">Chưa rõ</option>
+          <option value="t1">1–3 tỷ</option>
+          <option value="t2">3–7 tỷ</option>
+          <option value="t3" selected>7–20 tỷ</option>
+        </select>
+      </label>
+      <label class="lead-field">Loại
+        <select class="lf-type">
+          <option value="ca_hai">Cả hai (đất và nhà)</option>
+          <option value="dat">Đất thổ cư</option>
+          <option value="nha" selected>Nhà phố</option>
+        </select>
+      </label>
+    </div>
+    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
+      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
+    </label>
+    <p class="lf-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
+    <div class="lf-result" hidden>
+      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
+        <textarea class="lf-message" rows="7" readonly></textarea>
+      </label>
+      <div class="cta">
+        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
+        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
+        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
+      </div>
+      <p class="lf-status" role="status"></p>
+      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
+    </div>
+  </form>
     <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
   </section>
   <section class="detail" id="can-4">
@@ -278,6 +487,54 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
         
       </div>
+    
+  <form class="lead-form" data-zalo="0816074444" data-property="Nhà phố Thanh Miếu — Đường Thanh Miếu (mô phỏng) (9,5 tỷ)" novalidate>
+    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
+    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
+    <div class="lead-grid">
+      <label class="lead-field">Số điện thoại *
+        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
+      </label>
+      <label class="lead-field">Khu vực muốn tìm
+        <select class="lf-ward">
+          <option value="">Chưa rõ</option>
+          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu" selected>Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
+        </select>
+      </label>
+      <label class="lead-field">Tầm giá
+        <select class="lf-tier">
+          <option value="">Chưa rõ</option>
+          <option value="t1">1–3 tỷ</option>
+          <option value="t2">3–7 tỷ</option>
+          <option value="t3" selected>7–20 tỷ</option>
+        </select>
+      </label>
+      <label class="lead-field">Loại
+        <select class="lf-type">
+          <option value="ca_hai">Cả hai (đất và nhà)</option>
+          <option value="dat">Đất thổ cư</option>
+          <option value="nha" selected>Nhà phố</option>
+        </select>
+      </label>
+    </div>
+    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
+      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
+    </label>
+    <p class="lf-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
+    <div class="lf-result" hidden>
+      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
+        <textarea class="lf-message" rows="7" readonly></textarea>
+      </label>
+      <div class="cta">
+        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
+        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
+        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
+      </div>
+      <p class="lf-status" role="status"></p>
+      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
+    </div>
+  </form>
     <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
   </section>
   <section class="detail" id="can-3">
@@ -300,6 +557,54 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
         
       </div>
+    
+  <form class="lead-form" data-zalo="0816074444" data-property="Đất thổ cư Việt Trì — Ngõ 12 đường Nguyễn Tất Thành (mô phỏng) (2,4 tỷ)" novalidate>
+    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
+    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
+    <div class="lead-grid">
+      <label class="lead-field">Số điện thoại *
+        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
+      </label>
+      <label class="lead-field">Khu vực muốn tìm
+        <select class="lf-ward">
+          <option value="">Chưa rõ</option>
+          <option value="Việt Trì" selected>Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu">Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
+        </select>
+      </label>
+      <label class="lead-field">Tầm giá
+        <select class="lf-tier">
+          <option value="">Chưa rõ</option>
+          <option value="t1" selected>1–3 tỷ</option>
+          <option value="t2">3–7 tỷ</option>
+          <option value="t3">7–20 tỷ</option>
+        </select>
+      </label>
+      <label class="lead-field">Loại
+        <select class="lf-type">
+          <option value="ca_hai">Cả hai (đất và nhà)</option>
+          <option value="dat" selected>Đất thổ cư</option>
+          <option value="nha">Nhà phố</option>
+        </select>
+      </label>
+    </div>
+    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
+      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
+    </label>
+    <p class="lf-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
+    <div class="lf-result" hidden>
+      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
+        <textarea class="lf-message" rows="7" readonly></textarea>
+      </label>
+      <div class="cta">
+        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
+        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
+        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
+      </div>
+      <p class="lf-status" role="status"></p>
+      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
+    </div>
+  </form>
     <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
   </section>
   <section class="detail" id="can-2">
@@ -322,6 +627,54 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
         
       </div>
+    
+  <form class="lead-form" data-zalo="0816074444" data-property="Đất thổ cư Thanh Miếu — Đường Vân Cơ (mô phỏng) (6,5 tỷ)" novalidate>
+    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
+    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
+    <div class="lead-grid">
+      <label class="lead-field">Số điện thoại *
+        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
+      </label>
+      <label class="lead-field">Khu vực muốn tìm
+        <select class="lf-ward">
+          <option value="">Chưa rõ</option>
+          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu" selected>Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
+        </select>
+      </label>
+      <label class="lead-field">Tầm giá
+        <select class="lf-tier">
+          <option value="">Chưa rõ</option>
+          <option value="t1">1–3 tỷ</option>
+          <option value="t2" selected>3–7 tỷ</option>
+          <option value="t3">7–20 tỷ</option>
+        </select>
+      </label>
+      <label class="lead-field">Loại
+        <select class="lf-type">
+          <option value="ca_hai">Cả hai (đất và nhà)</option>
+          <option value="dat" selected>Đất thổ cư</option>
+          <option value="nha">Nhà phố</option>
+        </select>
+      </label>
+    </div>
+    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
+      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
+    </label>
+    <p class="lf-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
+    <div class="lf-result" hidden>
+      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
+        <textarea class="lf-message" rows="7" readonly></textarea>
+      </label>
+      <div class="cta">
+        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
+        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
+        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
+      </div>
+      <p class="lf-status" role="status"></p>
+      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
+    </div>
+  </form>
     <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
   </section>
   <section class="detail" id="can-1">
@@ -344,6 +697,54 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
         
       </div>
+    
+  <form class="lead-form" data-zalo="0816074444" data-property="Nhà phố Thanh Miếu — Đường Tiên Cát (mô phỏng) (4,8 tỷ)" novalidate>
+    <h3 class="lead-form-title">Để lại thông tin, E Đức Anh gọi lại xác nhận</h3>
+    <p class="lead-form-intro">Anh/chị để lại số điện thoại và nhu cầu tìm nhà đất — form soạn sẵn tin nhắn, anh/chị chỉ cần gửi qua Zalo, E Đức Anh gọi lại xác nhận và gửi căn hợp nhất.</p>
+    <div class="lead-grid">
+      <label class="lead-field">Số điện thoại *
+        <input class="lf-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="VD: 0912 345 678">
+      </label>
+      <label class="lead-field">Khu vực muốn tìm
+        <select class="lf-ward">
+          <option value="">Chưa rõ</option>
+          <option value="Việt Trì">Phường Việt Trì</option><option value="Nông Trang">Phường Nông Trang</option><option value="Thanh Miếu" selected>Phường Thanh Miếu</option><option value="Vân Phú">Phường Vân Phú</option><option value="Hy Cương">Xã Hy Cương</option>
+        </select>
+      </label>
+      <label class="lead-field">Tầm giá
+        <select class="lf-tier">
+          <option value="">Chưa rõ</option>
+          <option value="t1">1–3 tỷ</option>
+          <option value="t2" selected>3–7 tỷ</option>
+          <option value="t3">7–20 tỷ</option>
+        </select>
+      </label>
+      <label class="lead-field">Loại
+        <select class="lf-type">
+          <option value="ca_hai">Cả hai (đất và nhà)</option>
+          <option value="dat">Đất thổ cư</option>
+          <option value="nha" selected>Nhà phố</option>
+        </select>
+      </label>
+    </div>
+    <label class="lead-field">Nhu cầu thêm (không bắt buộc)
+      <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
+    </label>
+    <p class="lf-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-main lf-submit">Soạn tin nhắn gửi E Đức Anh</button>
+    <div class="lf-result" hidden>
+      <label class="lead-field">Nội dung tin nhắn đã soạn sẵn:
+        <textarea class="lf-message" rows="7" readonly></textarea>
+      </label>
+      <div class="cta">
+        <button type="button" class="btn btn-zalo lf-copy">Sao chép nội dung</button>
+        <a class="btn btn-main" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Gửi qua Zalo</a>
+        <button type="button" class="btn btn-ghost lf-reset">Điền lại</button>
+      </div>
+      <p class="lf-status" role="status"></p>
+      <p class="lf-hint">Nếu nút Zalo không mở được ứng dụng, anh/chị cứ sao chép nội dung ở trên rồi mở Zalo, tìm số 0816 074 444 và dán vào gửi.</p>
+    </div>
+  </form>
     <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
   </section>
 </main>
@@ -356,7 +757,7 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
         
       </div>
-    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 08:53 01/12/2026.</p>
+    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 10:16 01/12/2026.</p>
   </div>
 </footer>
 <script>
@@ -397,6 +798,106 @@
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       var wrap = b.parentNode;
       if (wrap) wrap.replaceChild(f, b);
+    });
+  });
+})();
+</script>
+<script>
+/* lead-form-script */
+(function () {
+  function normalizePhone(raw) {
+    var t = (raw || '').replace(/^\s+|\s+$/g, '');
+    if (!t) return { ok: false, error: 'Chưa nhập số điện thoại.' };
+    var digits = t.replace(/\D/g, '');
+    if (digits.length === 11 && digits.indexOf('84') === 0) digits = '0' + digits.slice(2);
+    if (!/^0\d{9}$/.test(digits)) return { ok: false, error: 'Số điện thoại chưa đúng — cần 10 số, bắt đầu bằng 0 (VD: 0912 345 678).' };
+    return { ok: true, phone: digits };
+  }
+  function fmtPhone(d) { return d.length === 10 ? d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7) : d; }
+  function selText(sel) { return sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : ''; }
+  function buildMessage(form, phone) {
+    var lines = [];
+    lines.push('Chào anh Đức Anh, em để lại thông tin từ trang nhà đất Việt Trì, nhờ anh gọi lại xác nhận giúp em:');
+    lines.push('- Số điện thoại: ' + fmtPhone(phone));
+    lines.push('- Khu vực muốn tìm: ' + selText(form.querySelector('.lf-ward')));
+    lines.push('- Tầm giá: ' + selText(form.querySelector('.lf-tier')));
+    lines.push('- Loại: ' + selText(form.querySelector('.lf-type')));
+    var prop = form.getAttribute('data-property');
+    if (prop) lines.push('- Căn đang xem: ' + prop);
+    var notes = form.querySelector('.lf-notes').value.replace(/^\s+|\s+$/g, '');
+    if (notes) lines.push('- Nhu cầu thêm: ' + notes);
+    return lines.join('\n');
+  }
+  function copyText(text, done) {
+    function legacy() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { legacy(); });
+    } else {
+      legacy();
+    }
+  }
+  [].slice.call(document.querySelectorAll('.lead-form')).forEach(function (form) {
+    var phoneEl = form.querySelector('.lf-phone'),
+        errEl = form.querySelector('.lf-error'),
+        submitBtn = form.querySelector('.lf-submit'),
+        resultEl = form.querySelector('.lf-result'),
+        msgEl = form.querySelector('.lf-message'),
+        statusEl = form.querySelector('.lf-status'),
+        copyBtn = form.querySelector('.lf-copy'),
+        resetBtn = form.querySelector('.lf-reset');
+    var busy = false, done = false;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy || done) return;
+      var res = normalizePhone(phoneEl.value);
+      if (!res.ok) {
+        errEl.textContent = res.error;
+        errEl.hidden = false;
+        phoneEl.focus();
+        return;
+      }
+      errEl.hidden = true;
+      busy = true;
+      submitBtn.disabled = true;
+      var msg = buildMessage(form, res.phone);
+      msgEl.value = msg;
+      resultEl.hidden = false;
+      copyText(msg, function (ok) {
+        busy = false;
+        done = true;
+        submitBtn.textContent = 'Đã soạn tin nhắn ✓';
+        statusEl.textContent = ok
+          ? 'Đã sao chép nội dung. Anh/chị bấm “Gửi qua Zalo”, dán vào ô chat rồi gửi là xong.'
+          : 'Chưa tự sao chép được — anh/chị chạm giữ vào nội dung tin nhắn ở trên, chọn Sao chép, rồi bấm “Gửi qua Zalo” và dán vào ô chat.';
+        if (!ok) msgEl.select();
+      });
+    });
+    copyBtn.addEventListener('click', function () {
+      copyText(msgEl.value, function (ok) {
+        statusEl.textContent = ok
+          ? 'Đã sao chép nội dung — mở Zalo và dán vào ô chat nhé.'
+          : 'Chưa sao chép được — anh/chị chạm giữ vào nội dung tin nhắn, chọn Sao chép.';
+        if (!ok) msgEl.select();
+      });
+    });
+    resetBtn.addEventListener('click', function () {
+      done = false;
+      resultEl.hidden = true;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Soạn tin nhắn gửi E Đức Anh';
+      statusEl.textContent = '';
     });
   });
 })();
