@@ -36,8 +36,12 @@
   .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
   .video-wrap { position: relative; margin-top: 10px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
   .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .video-wrap-tiktok { margin: 10px auto 0; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #000; }
+  .video-wrap-tiktok { position: relative; margin: 10px auto 0; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #000; }
   .video-wrap-tiktok iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .video-facade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #17130f; color: #fff; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; }
+  .video-play { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 999px; background: #a31621; color: #fff; font-size: 28px; padding-left: 4px; }
+  .video-facade-title { font-size: 17px; font-weight: 700; }
+  .video-facade-hint { font-size: 14px; opacity: .7; max-width: 420px; }
   .video-open { margin: 10px 0 0; }
   .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .badge { font-size: 12px; font-weight: 700; color: #fff; padding: 4px 10px; border-radius: 999px; }
@@ -189,8 +193,8 @@
     
     
     <h3 class="media-h">Video xem nhà</h3>
-    <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/wZY4BRNU7PQ" title="Video xem nhà — Đất thổ cư tại Việt Trì" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <p class="video-open"><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=wZY4BRNU7PQ" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <div class="video-wrap"><button type="button" class="video-facade" data-embed-src="https://www.youtube.com/embed/wZY4BRNU7PQ?rel=0" aria-label="Phát video xem nhà — Đất thổ cư tại Việt Trì"><span class="video-play" aria-hidden="true">▶</span><span class="video-facade-title">Bấm để phát video ngay tại đây</span><span class="video-facade-hint">Nếu khung phát báo lỗi, bấm nút “Xem video trên YouTube” bên dưới — video vẫn xem được bình thường trên YouTube.</span></button></div>
+    <p class="video-open"><a class="btn btn-main" href="https://www.youtube.com/watch?v=wZY4BRNU7PQ" target="_blank" rel="noopener">▶ Xem video trên YouTube</a></p>
     <dl class="specs">
       <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Băng 2 Quang Trung, Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>90 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
     </dl>
@@ -214,8 +218,8 @@
     
     
     <h3 class="media-h">Video xem nhà</h3>
-    <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/ALI2vp59IEU" title="Video xem nhà — Đất thổ cư tại Việt Trì" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <p class="video-open"><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=ALI2vp59IEU" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
+    <div class="video-wrap"><button type="button" class="video-facade" data-embed-src="https://www.youtube.com/embed/ALI2vp59IEU?rel=0" aria-label="Phát video xem nhà — Đất thổ cư tại Việt Trì"><span class="video-play" aria-hidden="true">▶</span><span class="video-facade-title">Bấm để phát video ngay tại đây</span><span class="video-facade-hint">Nếu khung phát báo lỗi, bấm nút “Xem video trên YouTube” bên dưới — video vẫn xem được bình thường trên YouTube.</span></button></div>
+    <p class="video-open"><a class="btn btn-main" href="https://www.youtube.com/watch?v=ALI2vp59IEU" target="_blank" rel="noopener">▶ Xem video trên YouTube</a></p>
     <dl class="specs">
       <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Băng 2 Nguyễn Du, Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>76,5 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4,5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
     </dl>
@@ -352,7 +356,7 @@
         <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
         
       </div>
-    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 08:40 01/12/2026.</p>
+    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 08:47 01/12/2026.</p>
   </div>
 </footer>
 <script>
@@ -378,6 +382,22 @@
   [q, w, t, g].forEach(function (el) {
     el.addEventListener('input', apply);
     el.addEventListener('change', apply);
+  });
+  // Video: chỉ gắn khung nhúng khi khách bấm phát — khung nhúng nạp sẵn
+  // dễ bị YouTube/trình duyệt chặn và để lại khung đen; nút mở video
+  // gốc ngay bên dưới luôn bấm xem được.
+  [].slice.call(document.querySelectorAll('.video-facade')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var src = b.getAttribute('data-embed-src') || '';
+      var f = document.createElement('iframe');
+      f.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'autoplay=1';
+      f.title = b.getAttribute('aria-label') || 'Video xem nhà';
+      f.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture');
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      var wrap = b.parentNode;
+      if (wrap) wrap.replaceChild(f, b);
+    });
   });
 })();
 </script>
