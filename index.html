@@ -33,6 +33,9 @@
   .btn-ghost { border: 1px solid #b9c4bb; color: inherit; background: transparent; }
   .stats { margin: 6px 0 0; font-size: 15px; }
   .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+  .mode-tabs { display: flex; gap: 6px; margin: 0 0 8px; }
+  .mode-tabs button { flex: 1; padding: 8px 10px; font-size: 15px; font-weight: 700; border: 1px solid #c9d2ca; border-radius: 8px; background: #fff; color: #43504a; cursor: pointer; font-family: inherit; }
+  .mode-tabs button.active { background: #14532d; border-color: #14532d; color: #fff; }
   .filters input, .filters select { padding: 7px 10px; font-size: 15px; border: 1px solid #c9d2ca; border-radius: 8px; background: #fff; color: inherit; }
   .filters input { flex: 1 1 180px; }
   .count { font-size: 13px; color: #5b6660; margin: 6px 0 0; }
@@ -116,6 +119,7 @@
   </header>
   <div class="filter-bar">
     <div class="wrap">
+      
       <div class="filters">
         <input id="f-search" type="search" placeholder="Tìm theo phường, đường…" aria-label="Tìm theo phường, đường">
         <select id="f-ward" aria-label="Lọc theo phường">
@@ -134,16 +138,27 @@
           <option value="t3">7–20 tỷ</option>
         </select>
       </div>
-      <p class="count" id="f-count">7 căn đang bán</p>
+      <p class="count" id="f-count">8 căn đang bán</p>
     </div>
   </div>
 </div>
 <main class="wrap" id="danh-sach">
   <p class="intro">Đất nền, thổ cư và nhà phố ở Việt Trì. Gọi hoặc nhắn Zalo để xem nhà đất và sổ đỏ trực tiếp.</p>
-  <p class="stats"><strong>7</strong> căn đang bán · diện tích 68–130 m² · tầm giá 2,4 tỷ – 15,8 tỷ</p>
+  <p class="stats"><strong>8</strong> căn đang bán · diện tích 68–130 m²</p>
   <div class="grid">
     
-    <article class="card" data-ward="Việt Trì" data-type="dat" data-tier="t2" data-search="việt trì băng 2 quang trung đất thổ cư">
+    <article class="card" data-ward="Thanh Miếu" data-type="dat" data-listing="ca_hai" data-tier="t2" data-search="thanh miếu đường test cả hai — hùng vương đất thổ cư">
+      
+      <div class="card-top">
+        <span class="badge badge-sale">Đang bán &amp; cho thuê</span>
+        <span class="price">Bán 3,2 tỷ · Thuê 7,5 triệu/tháng</span>
+      </div>
+      <h3>Đất thổ cư Thanh Miếu — Đường TEST cả hai — Hùng Vương</h3>
+      <div class="chips"><span class="chip">90 m²</span><span class="chip">MT 5 m</span><span class="chip">Ô tô vào được</span><span class="chip">35,6 triệu/m²</span><span class="chip">Cọc 15 triệu</span></div>
+      <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
+      <a class="detail-link" href="#can-12">Xem chi tiết căn này →</a>
+    </article>
+    <article class="card" data-ward="Việt Trì" data-type="dat" data-listing="ban" data-tier="t2" data-search="việt trì băng 2 quang trung đất thổ cư">
       
       <div class="card-top">
         <span class="badge badge-sale">Đang bán</span>
@@ -154,7 +169,7 @@
       <p class="photo-note">Có video xem nhà — mở chi tiết căn để xem ngay trên trang.</p>
       <a class="detail-link" href="#can-10">Xem chi tiết căn này →</a>
     </article>
-    <article class="card" data-ward="Việt Trì" data-type="dat" data-tier="t1" data-search="việt trì băng 2 nguyễn du đất thổ cư">
+    <article class="card" data-ward="Việt Trì" data-type="dat" data-listing="ban" data-tier="t1" data-search="việt trì băng 2 nguyễn du đất thổ cư">
       
       <div class="card-top">
         <span class="badge badge-sale">Đang bán</span>
@@ -165,7 +180,7 @@
       <p class="photo-note">Có video xem nhà — mở chi tiết căn để xem ngay trên trang.</p>
       <a class="detail-link" href="#can-9">Xem chi tiết căn này →</a>
     </article>
-    <article class="card" data-ward="Nông Trang" data-type="nha" data-tier="t3" data-search="nông trang đường nguyễn tất thành (mô phỏng) nhà phố">
+    <article class="card" data-ward="Nông Trang" data-type="nha" data-listing="ban" data-tier="t3" data-search="nông trang đường nguyễn tất thành (mô phỏng) nhà phố">
       
       <div class="card-top">
         <span class="badge badge-sale">Đang bán</span>
@@ -176,7 +191,7 @@
       <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
       <a class="detail-link" href="#can-5">Xem chi tiết căn này →</a>
     </article>
-    <article class="card" data-ward="Thanh Miếu" data-type="nha" data-tier="t3" data-search="thanh miếu đường thanh miếu (mô phỏng) nhà phố">
+    <article class="card" data-ward="Thanh Miếu" data-type="nha" data-listing="ban" data-tier="t3" data-search="thanh miếu đường thanh miếu (mô phỏng) nhà phố">
       
       <div class="card-top">
         <span class="badge badge-sale">Đang bán</span>
@@ -187,7 +202,7 @@
       <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
       <a class="detail-link" href="#can-4">Xem chi tiết căn này →</a>
     </article>
-    <article class="card" data-ward="Việt Trì" data-type="dat" data-tier="t1" data-search="việt trì ngõ 12 đường nguyễn tất thành (mô phỏng) đất thổ cư">
+    <article class="card" data-ward="Việt Trì" data-type="dat" data-listing="ban" data-tier="t1" data-search="việt trì ngõ 12 đường nguyễn tất thành (mô phỏng) đất thổ cư">
       
       <div class="card-top">
         <span class="badge badge-sale">Đang bán</span>
@@ -198,7 +213,7 @@
       <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
       <a class="detail-link" href="#can-3">Xem chi tiết căn này →</a>
     </article>
-    <article class="card" data-ward="Thanh Miếu" data-type="dat" data-tier="t2" data-search="thanh miếu đường vân cơ (mô phỏng) đất thổ cư">
+    <article class="card" data-ward="Thanh Miếu" data-type="dat" data-listing="ban" data-tier="t2" data-search="thanh miếu đường vân cơ (mô phỏng) đất thổ cư">
       
       <div class="card-top">
         <span class="badge badge-sale">Đang bán</span>
@@ -209,7 +224,7 @@
       <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
       <a class="detail-link" href="#can-2">Xem chi tiết căn này →</a>
     </article>
-    <article class="card" data-ward="Thanh Miếu" data-type="nha" data-tier="t2" data-search="thanh miếu đường tiên cát (mô phỏng) nhà phố">
+    <article class="card" data-ward="Thanh Miếu" data-type="nha" data-listing="ban" data-tier="t2" data-search="thanh miếu đường tiên cát (mô phỏng) nhà phố">
       
       <div class="card-top">
         <span class="badge badge-sale">Đang bán</span>
@@ -222,6 +237,22 @@
     </article>
   </div>
   
+  <section class="detail" id="can-12">
+    <p class="detail-kicker">Đất thổ cư · Thanh Miếu, TP. Việt Trì, Phú Thọ · Đang bán &amp; cho thuê</p>
+    <h2>Đường TEST cả hai — Hùng Vương, Thanh Miếu — mặt tiền 5 m</h2>
+    <p class="detail-price">Bán 3,2 tỷ · Thuê 7,5 triệu/tháng <span>35,6 triệu/m²</span></p>
+    
+    
+    <dl class="specs">
+      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Hình thức</dt><dd>Bán &amp; cho thuê</dd></div><div class="spec"><dt>Giá bán</dt><dd>3,2 tỷ</dd></div><div class="spec"><dt>Giá thuê</dt><dd>7,5 triệu/tháng</dd></div><div class="spec"><dt>Tiền cọc</dt><dd>15 triệu đồng</dd></div><div class="spec"><dt>Thuê tối thiểu</dt><dd>12 tháng</dd></div><div class="spec"><dt>Nội thất</dt><dd>Để lại 2 điều hoà</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường TEST cả hai — Hùng Vương, Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>90 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
+    </dl>
+    <div class="cta">
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20TEST%20c%E1%BA%A3%20hai%20%E2%80%94%20H%C3%B9ng%20V%C6%B0%C6%A1ng%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20TEST%20c%E1%BA%A3%20hai%20%E2%80%94%20H%C3%B9ng%20V%C6%B0%C6%A1ng%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
+    </div>
+    <p class="detail-cta-label">Quan tâm căn này? Bấm nút Gọi / Nhắn Zalo ở thanh ghim trên cùng — thanh đó luôn hiện khi cuộn — hoặc bấm nút “Gửi nhu cầu” ở thanh ghim để tới form để lại thông tin ở cuối trang.</p>
+    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a> · <a class="back-link" href="#de-lai-thong-tin">Để lại thông tin để được gọi lại</a></p>
+  </section>
   <section class="detail" id="can-10">
     <p class="detail-kicker">Đất thổ cư · Việt Trì, TP. Việt Trì, Phú Thọ · Đang bán</p>
     <h2>Băng 2 Quang Trung, Việt Trì — mặt tiền 5 m</h2>
@@ -232,7 +263,7 @@
     <div class="video-wrap"><button type="button" class="video-facade" data-embed-src="https://www.youtube.com/embed/wZY4BRNU7PQ?rel=0" aria-label="Phát video xem nhà — Đất thổ cư tại Việt Trì"><span class="video-play" aria-hidden="true">▶</span><span class="video-facade-title">Bấm để phát video ngay tại đây</span><span class="video-facade-hint">Nếu khung phát báo lỗi, bấm nút “Xem video trên YouTube” bên dưới — video vẫn xem được bình thường trên YouTube.</span></button></div>
     <p class="video-open"><a class="btn btn-main" href="https://www.youtube.com/watch?v=wZY4BRNU7PQ" target="_blank" rel="noopener">▶ Xem video trên YouTube</a></p>
     <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Băng 2 Quang Trung, Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>90 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
+      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Hình thức</dt><dd>Bán</dd></div><div class="spec"><dt>Giá bán</dt><dd>3,15 tỷ</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Băng 2 Quang Trung, Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>90 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
     </dl>
     <div class="cta">
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=B%C4%83ng%202%20Quang%20Trung%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
@@ -251,7 +282,7 @@
     <div class="video-wrap"><button type="button" class="video-facade" data-embed-src="https://www.youtube.com/embed/ALl2vp59IEU?rel=0" aria-label="Phát video xem nhà — Đất thổ cư tại Việt Trì"><span class="video-play" aria-hidden="true">▶</span><span class="video-facade-title">Bấm để phát video ngay tại đây</span><span class="video-facade-hint">Nếu khung phát báo lỗi, bấm nút “Xem video trên YouTube” bên dưới — video vẫn xem được bình thường trên YouTube.</span></button></div>
     <p class="video-open"><a class="btn btn-main" href="https://www.youtube.com/watch?v=ALl2vp59IEU" target="_blank" rel="noopener">▶ Xem video trên YouTube</a></p>
     <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Băng 2 Nguyễn Du, Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>76,5 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4,5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
+      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Hình thức</dt><dd>Bán</dd></div><div class="spec"><dt>Giá bán</dt><dd>2,75 tỷ</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Băng 2 Nguyễn Du, Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>76,5 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4,5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
     </dl>
     <div class="cta">
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=B%C4%83ng%202%20Nguy%E1%BB%85n%20Du%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
@@ -267,7 +298,7 @@
     
     
     <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Nguyễn Tất Thành (mô phỏng), Nông Trang, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>130 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>7 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Tây Nam</dd></div><div class="spec"><dt>Số tầng</dt><dd>4</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>6</dd></div><div class="spec"><dt>WC</dt><dd>5</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, mặt phố kinh doanh (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Mặt tiền đường lớn, kinh doanh + ở, gần ngã tư trung tâm</dd></div>
+      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Hình thức</dt><dd>Bán</dd></div><div class="spec"><dt>Giá bán</dt><dd>15,8 tỷ</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Nguyễn Tất Thành (mô phỏng), Nông Trang, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>130 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>7 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Tây Nam</dd></div><div class="spec"><dt>Số tầng</dt><dd>4</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>6</dd></div><div class="spec"><dt>WC</dt><dd>5</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, mặt phố kinh doanh (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Mặt tiền đường lớn, kinh doanh + ở, gần ngã tư trung tâm</dd></div>
     </dl>
     <div class="cta">
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20N%C3%B4ng%20Trang%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
@@ -283,7 +314,7 @@
     
     
     <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Thanh Miếu (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>110 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>5,5 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Đông</dd></div><div class="spec"><dt>Số tầng</dt><dd>4</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>5</dd></div><div class="spec"><dt>WC</dt><dd>4</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, hoàn công đầy đủ (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Mặt đường kinh doanh được, gần trung tâm thành phố</dd></div>
+      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Hình thức</dt><dd>Bán</dd></div><div class="spec"><dt>Giá bán</dt><dd>9,5 tỷ</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Thanh Miếu (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>110 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>5,5 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Đông</dd></div><div class="spec"><dt>Số tầng</dt><dd>4</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>5</dd></div><div class="spec"><dt>WC</dt><dd>4</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, hoàn công đầy đủ (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Mặt đường kinh doanh được, gần trung tâm thành phố</dd></div>
     </dl>
     <div class="cta">
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Thanh%20Mi%E1%BA%BFu%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
@@ -299,7 +330,7 @@
     
     
     <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Ngõ 12 đường Nguyễn Tất Thành (mô phỏng), Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>80 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4,5 m</dd></div><div class="spec"><dt>Chiều sâu</dt><dd>17,8 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Đông Nam</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, sẵn sang tên (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần trường tiểu học Gia Cẩm, chợ trung tâm</dd></div>
+      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Hình thức</dt><dd>Bán</dd></div><div class="spec"><dt>Giá bán</dt><dd>2,4 tỷ</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Ngõ 12 đường Nguyễn Tất Thành (mô phỏng), Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>80 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4,5 m</dd></div><div class="spec"><dt>Chiều sâu</dt><dd>17,8 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Đông Nam</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, sẵn sang tên (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần trường tiểu học Gia Cẩm, chợ trung tâm</dd></div>
     </dl>
     <div class="cta">
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Ng%C3%B5%2012%20%C4%91%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
@@ -315,7 +346,7 @@
     
     
     <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Vân Cơ (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>120 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>6 m</dd></div><div class="spec"><dt>Chiều sâu</dt><dd>20 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Nam</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, đất ở đô thị (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần khu đô thị, đường lớn 2 ô tô tránh nhau</dd></div>
+      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Hình thức</dt><dd>Bán</dd></div><div class="spec"><dt>Giá bán</dt><dd>6,5 tỷ</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Vân Cơ (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>120 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>6 m</dd></div><div class="spec"><dt>Chiều sâu</dt><dd>20 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Nam</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, đất ở đô thị (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần khu đô thị, đường lớn 2 ô tô tránh nhau</dd></div>
     </dl>
     <div class="cta">
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20V%C3%A2n%20C%C6%A1%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
@@ -331,7 +362,7 @@
     
     
     <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Tiên Cát (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>68 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Tây Bắc</dd></div><div class="spec"><dt>Số tầng</dt><dd>3</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>3</dd></div><div class="spec"><dt>WC</dt><dd>2</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, nhà xây 2022 (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần Đền Hùng, chợ Tiên Cát, trường học</dd></div>
+      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Hình thức</dt><dd>Bán</dd></div><div class="spec"><dt>Giá bán</dt><dd>4,8 tỷ</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Tiên Cát (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>68 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Tây Bắc</dd></div><div class="spec"><dt>Số tầng</dt><dd>3</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>3</dd></div><div class="spec"><dt>WC</dt><dd>2</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, nhà xây 2022 (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần Đền Hùng, chợ Tiên Cát, trường học</dd></div>
     </dl>
     <div class="cta">
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Ti%C3%AAn%20C%C3%A1t%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
@@ -365,6 +396,12 @@
           <option value="nha">Nhà phố</option>
         </select>
       </label>
+      <label class="lead-field">Tôi muốn
+        <select class="lf-intent">
+          <option value="mua" selected>Mua</option>
+          <option value="thue">Thuê</option>
+        </select>
+      </label>
     </div>
     <label class="lead-field">Nhu cầu thêm (không bắt buộc)
       <textarea class="lf-notes" rows="2" maxlength="500" placeholder="VD: cần gần trường học, đường ô tô vào được…"></textarea>
@@ -389,7 +426,7 @@
 <footer>
   <div class="wrap">
     <p style="margin:0;font-weight:700;">Chuyên BĐS Việt Trì - E Đức Anh</p>
-    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 13:49 01/12/2026.</p>
+    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 16:56 04/12/2026.</p>
   </div>
 </footer>
 <script>
@@ -400,18 +437,39 @@
       g = document.getElementById('f-tier'),
       count = document.getElementById('f-count');
   var cards = [].slice.call(document.querySelectorAll('.card'));
+  var modeTab = 'all';
   function apply() {
     var n = 0, qs = (q.value || '').toLowerCase();
     cards.forEach(function (c) {
-      var ok = (!w.value || c.getAttribute('data-ward') === w.value) &&
+      var listing = c.getAttribute('data-listing') || 'ban';
+      var modeOk = modeTab === 'all' ||
+        (modeTab === 'ban' && (listing === 'ban' || listing === 'ca_hai')) ||
+        (modeTab === 'thue' && (listing === 'thue' || listing === 'ca_hai'));
+      var ok = modeOk &&
+               (!w.value || c.getAttribute('data-ward') === w.value) &&
                (!t.value || c.getAttribute('data-type') === t.value) &&
                (!g.value || c.getAttribute('data-tier') === g.value) &&
                (!qs || (c.getAttribute('data-search') || '').indexOf(qs) >= 0);
       c.style.display = ok ? '' : 'none';
       if (ok) n++;
     });
-    if (count) count.textContent = n + ' căn đang bán';
+    if (count) count.textContent = n + ' căn';
   }
+  // Tab Bán / Cho thuê / Tất cả (chỉ có khi trang để chế độ hiển thị cả
+  // hai): bấm tab nào thì form để lại thông tin mặc định chọn "Tôi muốn"
+  // tương ứng — đang xem tab Cho thuê thì mặc định Thuê, tab Bán thì Mua.
+  [].slice.call(document.querySelectorAll('[data-mode-tab]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      modeTab = b.getAttribute('data-mode-tab') || 'all';
+      [].slice.call(document.querySelectorAll('[data-mode-tab]')).forEach(function (x) {
+        x.classList.toggle('active', x === b);
+      });
+      var want = modeTab === 'thue' ? 'thue' : 'mua';
+      [].slice.call(document.querySelectorAll('.lf-intent')).forEach(function (s) { s.value = want; });
+      apply();
+      backToList();
+    });
+  });
   [q, w, t, g].forEach(function (el) {
     el.addEventListener('input', apply);
     el.addEventListener('change', apply);
@@ -466,6 +524,8 @@
     var priceText = form.querySelector('.lf-tier').value.replace(/^\s+|\s+$/g, '');
     lines.push('- Tầm giá: ' + (priceText || 'Chưa rõ'));
     lines.push('- Loại: ' + selText(form.querySelector('.lf-type')));
+    var intentSel = form.querySelector('.lf-intent');
+    if (intentSel) lines.push('- Tôi muốn: ' + selText(intentSel));
     var prop = form.getAttribute('data-property');
     if (prop) lines.push('- Căn đang xem: ' + prop);
     var notes = form.querySelector('.lf-notes').value.replace(/^\s+|\s+$/g, '');
